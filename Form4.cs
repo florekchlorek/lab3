@@ -35,5 +35,6 @@ namespace WinFormsApp1
             DialogResult = DialogResult.Cancel;
             Close();
         }
+
     }
 }

@@ -79,17 +79,17 @@
             // dataGridView1
             // 
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Location = new Point(66, 174);
+            dataGridView1.Location = new Point(66, 31);
             dataGridView1.Name = "dataGridView1";
             dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.Size = new Size(223, 88);
+            dataGridView1.Size = new Size(487, 231);
             dataGridView1.TabIndex = 4;
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(669, 386);
+            ClientSize = new Size(643, 386);
             Controls.Add(dataGridView1);
             Controls.Add(button4);
             Controls.Add(button3);

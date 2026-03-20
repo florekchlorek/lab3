@@ -1,3 +1,5 @@
+using System.Data;
+
 namespace WinFormsApp1
 {
     public partial class Form1 : Form
@@ -13,18 +15,11 @@ namespace WinFormsApp1
             dataTable.Columns.Add("Nazwisko", typeof(string));
             dataTable.Columns.Add("Wiek", typeof(int));
             dataTable.Columns.Add("Stanowisko", typeof(string));
-            // Dodaj przykładowe dane
             dataTable.Rows.Add(1, "Jan", "Nowak", 37);
             dataTable.Rows.Add(2, "Joanna", "Kowalska", 50);
-            // Połącz dane z BindingSource
+
             bindingSource1.DataSource = dataTable;
-            // Inicjalizacja DataGridView
-            DataGridView dataGridView1 = new DataGridView();
-            dataGridView1.Dock = DockStyle.Fill;
-            // Przypisz DataGridView do BindingSource
-            dataGridView1.DataSource = bindingSource1;
-            // Dodaj DataGridView do formularza
-            Controls.Add(dataGridView1);
+            this.dataGridView1.DataSource = bindingSource1;
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -33,12 +28,13 @@ namespace WinFormsApp1
             {
                 if (okno.ShowDialog() == DialogResult.OK)
                 {
-                    dataGridView1.Rows.Add(
+                    ((DataTable)bindingSource1.DataSource).Rows.Add(
                         nextId++,
                         okno.Imie,
                         okno.Nazwisko,
                         okno.Wiekowosc,
                         okno.Stanowisko
+                    
                     );
                 }
             }
@@ -80,28 +76,42 @@ namespace WinFormsApp1
 
                 if (ofd.ShowDialog() == DialogResult.OK)
                 {
-                    dataGridView1.Rows.Clear();
+                    var table = (DataTable)bindingSource1.DataSource;
+
+                    table.Rows.Clear();
 
                     var lines = File.ReadAllLines(ofd.FileName);
 
                     foreach (var line in lines)
                     {
                         var parts = line.Split(';');
-                        dataGridView1.Rows.Add(parts);
+                        if (string.IsNullOrWhiteSpace(line))
+                            continue;
+
+                        if (!int.TryParse(parts[0], out int id))
+                            continue;
+
+
+                        table.Rows.Add(
+                            id,
+                            parts[1],
+                            parts[2],
+                            int.Parse(parts[3]),
+                            parts[4]
+                        );
                     }
 
-                    // Aktualizacja nextId
-                    if (dataGridView1.Rows.Count > 0)
+                    if (table.Rows.Count > 0)
                     {
-                        int maxId = dataGridView1.Rows
-                            .Cast<DataGridViewRow>()
-                            .Max(r => int.Parse(r.Cells[0].Value.ToString()));
+                        int maxId = table.AsEnumerable()
+                            .Max(r => r.Field<int>("ID"));
 
                         nextId = maxId + 1;
                     }
                 }
             }
         }
+
 
     }
 }
