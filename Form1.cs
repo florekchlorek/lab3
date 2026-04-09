@@ -1,11 +1,31 @@
 using System.Data;
+using System.Xml.Serialization;
 
 namespace WinFormsApp1
 {
     public partial class Form1 : Form
     {
-        private BindingSource bindingSource1 = new BindingSource();
+        public BindingSource bindingSource1 = new BindingSource();
         int nextId = 1;
+
+        public List<Osoba> PobierzOsoby()
+        {
+            var table = (DataTable)bindingSource1.DataSource;
+            var lista = new List<Osoba>();
+
+            foreach (DataRow row in table.Rows)
+            {
+                lista.Add(new Osoba(
+                    (int)row["ID"],
+                    row["Imie"].ToString(),
+                    row["Nazwisko"].ToString(),
+                    (int)row["Wiek"],
+                    row["Stanowisko"].ToString()
+                ));
+            }
+
+            return lista;
+        }
         public Form1()
         {
             InitializeComponent();
@@ -114,7 +134,21 @@ namespace WinFormsApp1
 
         private void button5_Click(object sender, EventArgs e)
         {
-            
+            var osoby = PobierzOsoby();
+
+            using (SaveFileDialog sfd = new SaveFileDialog())
+            {
+                sfd.Filter = "XML files (*.xml)|*.xml";
+
+                if (sfd.ShowDialog() == DialogResult.OK)
+                {
+                    var serializer = new XmlSerializer(typeof(List<Osoba>));
+                    using (var writer = new StreamWriter(sfd.FileName))
+                    {
+                        serializer.Serialize(writer, osoby);
+                    }
+                }
+            }
         }
     }
 }
