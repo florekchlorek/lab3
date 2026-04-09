@@ -1,4 +1,5 @@
 using System.Data;
+using System.Text.Json;
 
 namespace WinFormsApp1
 {
@@ -34,7 +35,7 @@ namespace WinFormsApp1
                         okno.Nazwisko,
                         okno.Wiekowosc,
                         okno.Stanowisko
-                    
+
                     );
                 }
             }
@@ -112,7 +113,28 @@ namespace WinFormsApp1
             }
         }
 
+        private void json_Click(object sender, EventArgs e)
+        {
+            var osoby = PobierzOsoby();
+
+            using (SaveFileDialog sfd = new SaveFileDialog())
+            {
+                sfd.Filter = "JSON files (*.json)|*.json";
+
+                if (sfd.ShowDialog() == DialogResult.OK)
+                {
+                    var json = JsonSerializer.Serialize(osoby,
+                        new JsonSerializerOptions
+                        {
+                            WriteIndented = true
+                        });
+
+                    File.WriteAllText(sfd.FileName, json);
+                }
+            }
+        }
 
     }
+}
 }
 
