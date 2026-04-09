@@ -34,6 +34,7 @@
             button4 = new Button();
             dataGridView1 = new DataGridView();
             button5 = new Button();
+            json = new Button();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
             // 
@@ -96,12 +97,23 @@
             button5.UseVisualStyleBackColor = true;
             button5.Click += button5_Click;
             // 
+            // json
+            // 
+            json.Location = new Point(567, 322);
+            json.Name = "json";
+            json.Size = new Size(63, 29);
+            json.TabIndex = 5;
+            json.Text = "JSON";
+            json.UseVisualStyleBackColor = true;
+    
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(643, 386);
             Controls.Add(button5);
+            Controls.Add(json);
             Controls.Add(dataGridView1);
             Controls.Add(button4);
             Controls.Add(button3);
@@ -121,5 +133,6 @@
         private Button button4;
         private DataGridView dataGridView1;
         private Button button5;
+        private Button json;
     }
 }

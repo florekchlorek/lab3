@@ -140,16 +140,10 @@ namespace WinFormsApp1
             {
                 sfd.Filter = "XML files (*.xml)|*.xml";
 
-                if (sfd.ShowDialog() == DialogResult.OK)
-                {
-                    var serializer = new XmlSerializer(typeof(List<Osoba>));
-                    using (var writer = new StreamWriter(sfd.FileName))
-                    {
-                        serializer.Serialize(writer, osoby);
-                    }
-                }
-            }
         }
     }
 }
+        }
+    
+
 
