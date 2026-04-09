@@ -33,6 +33,7 @@
             button3 = new Button();
             button4 = new Button();
             dataGridView1 = new DataGridView();
+            button5 = new Button();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
             // 
@@ -85,11 +86,22 @@
             dataGridView1.Size = new Size(487, 231);
             dataGridView1.TabIndex = 4;
             // 
+            // button5
+            // 
+            button5.Location = new Point(571, 282);
+            button5.Name = "button5";
+            button5.Size = new Size(56, 30);
+            button5.TabIndex = 5;
+            button5.Text = "XML";
+            button5.UseVisualStyleBackColor = true;
+            button5.Click += button5_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(643, 386);
+            Controls.Add(button5);
             Controls.Add(dataGridView1);
             Controls.Add(button4);
             Controls.Add(button3);
@@ -108,5 +120,6 @@
         private Button button3;
         private Button button4;
         private DataGridView dataGridView1;
+        private Button button5;
     }
 }

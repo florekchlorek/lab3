@@ -34,7 +34,7 @@ namespace WinFormsApp1
                         okno.Nazwisko,
                         okno.Wiekowosc,
                         okno.Stanowisko
-                    
+
                     );
                 }
             }
@@ -112,7 +112,10 @@ namespace WinFormsApp1
             }
         }
 
-
+        private void button5_Click(object sender, EventArgs e)
+        {
+            
+        }
     }
 }
 
